@@ -42,6 +42,9 @@ paginate: 10
 wikirefs:
   case: none
 
+plantuml:
+  provider: https://www.plantuml.com/plantuml
+
 jekyll-archives:
   enabled:
     - categories

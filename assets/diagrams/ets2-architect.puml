@@ -1,0 +1,73 @@
+@startuml
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam defaultFontSize 14
+skinparam defaultTextAlignment center
+skinparam ArrowColor #555555
+skinparam ArrowFontColor #555555
+skinparam ArrowFontSize 12
+skinparam rectangle {
+  BorderColor #555555
+  BackgroundColor #FFFFFF
+  RoundCorner 8
+}
+skinparam actor {
+  BorderColor #555555
+  BackgroundColor #FFFFFF
+}
+
+rectangle "欧卡 2" as game {
+  rectangle "画面" as screen
+  rectangle "遥测 SDK" as sdk
+  rectangle "虚拟手柄" as pad
+}
+
+rectangle panel [
+**状态面板**
+----
+环境检查
+游戏 · 遥测 SDK
+虚拟手柄 · 显卡
+不满足时阻止运行
+----
+已注册的回调
+----
+全部错误信息
+]
+
+rectangle bridge #EEF3FA [
+**Bridge**
+唯一读写游戏的服务
+----
+回调注册表
+租期到期未续即注销
+]
+
+rectangle "按需启停的服务" as services {
+  rectangle "录制数据" as recording {
+    rectangle "录制服务" as rec
+  }
+  rectangle "闭环测试" as closedloop {
+    rectangle "推理服务\nPyTorch / ONNX" as infer
+    rectangle "控制服务" as ctl
+  }
+}
+
+actor "驾驶员" as driver
+
+screen -down-> bridge : 截图
+sdk -down-> bridge : 遥测
+bridge -up-> pad : 油门 / 转向
+
+bridge -[#999999,dotted]right-> panel : 已注册的回调
+
+bridge -down-> services : 回调推送
+services .up.> bridge : 循环注册带租期的回调\n（心跳）
+
+infer -right-> ctl : 轨迹
+ctl -up-> bridge : 控制指令
+
+driver -up-> ctl : 人工接管\nQ 锁定/解锁 · W 开启 · 长按 S 退出
+
+services -[#999999,dotted]up-> panel : 错误信息
+@enduml

@@ -19,6 +19,8 @@ group :jekyll_plugins do
   gem "jektex", "~> 0.2"
   gem "jekyll-wikirefs", "~> 0.0.16"
   gem "jekyll-github-metadata"
+  gem "jekyll_flexible_include", "~> 2.0", require: "flexible_include"
+  gem "jekyll_remote_plantuml_plugin", "~> 0.2"
 end
 
 # Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem
