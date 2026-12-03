@@ -35,6 +35,7 @@ plugins:
   - jekyll-paginate
   - jekyll-wikirefs
   - jekyll-github-metadata
+  - jekyll-gfm-admonitions
 
 paginate: 10
 
