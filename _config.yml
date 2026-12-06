@@ -30,12 +30,9 @@ theme: jekyll-whiteglass
 plugins:
   - jekyll-feed
   - jektex
-  - jekyll-paginate
   - jekyll-wikirefs
   - jekyll-github-metadata
   - jekyll-gfm-admonitions
-
-paginate: 10
 
 # 链接文字直接使用目标文档的 title，不做大小写转换。README 写的键名是 wikilinks，代码实际读 wikirefs
 wikirefs:
