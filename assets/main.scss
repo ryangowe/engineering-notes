@@ -1,0 +1,74 @@
+---
+---
+$base-font-family: "Noto Serif", "Noto Serif SC", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", serif;
+$monospace-font-family: "Droid Sans Mono", "DejaVu Sans Mono", monospace;
+$base-font-size: 17px;
+$base-line-height: 1.6;
+$text-color: rgba(0, 0, 0, .8);
+$background-color: #fff;
+$brand-color: #2156a5;
+
+@import "whiteglass";
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Open Sans", "Noto Sans SC", "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 300;
+  line-height: 1.2;
+  word-spacing: -.05em;
+  color: #ba3925;
+}
+
+.post-content a {
+  text-decoration: underline;
+}
+
+pre,
+code {
+  font-size: .9375em;
+  color: rgba(0, 0, 0, .9);
+  border: 0;
+  border-radius: 4px;
+  background-color: #f7f7f8;
+}
+
+code {
+  padding: .1em .5ex;
+}
+
+pre {
+  padding: 1em;
+  line-height: 1.45;
+
+  > code {
+    font-size: inherit;
+  }
+}
+
+.highlight,
+.highlighter-rouge .highlight {
+  border-radius: 4px;
+  background-color: #f7f7f8;
+}
+
+.markdown-alert {
+  margin: 1.25em 0;
+  padding-left: 1.125em;
+  border-left: 1px solid #dddddf;
+  color: rgba(0, 0, 0, .6);
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  .markdown-alert-title {
+    margin-bottom: .25em;
+    line-height: 1.45;
+    color: #237356;
+
+    svg {
+      margin-right: .4em;
+      vertical-align: -.125em;
+      fill: currentColor;
+    }
+  }
+}

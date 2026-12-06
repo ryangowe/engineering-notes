@@ -41,6 +41,10 @@ paginate: 10
 wikirefs:
   case: none
 
+# use assets/main.scss
+gfm_admonitions:
+  inject_css: false
+
 plantuml:
   provider: https://www.plantuml.com/plantuml
 
