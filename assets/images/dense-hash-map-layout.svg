@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 196" width="720" height="196">
+<style>
+text { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; }
+.kv { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 600; }
+.label { font-size: 13px; fill: #c0392b; }
+.sub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; fill: #5b6472; }
+.note { font-size: 12px; fill: #8a93a3; }
+</style>
+<defs>
+<clipPath id="strip"><rect x="100" y="32" width="520" height="52" rx="6"/></clipPath>
+</defs>
+<rect width="720" height="196" fill="#fff"/>
+
+<!-- 一个连续数组：kv 直接放在 slot 里；同色 = 哈希到同一位置 -->
+<g clip-path="url(#strip)">
+  <rect x="100" y="32" width="52" height="52" fill="#eef1f5"/>
+  <rect x="152" y="32" width="52" height="52" fill="#ddd5ef"/>
+  <rect x="204" y="32" width="52" height="52" fill="#ddd5ef"/>
+  <rect x="256" y="32" width="52" height="52" fill="#eef1f5"/>
+  <rect x="308" y="32" width="52" height="52" fill="#d6e8df"/>
+  <rect x="360" y="32" width="52" height="52" fill="#eef1f5"/>
+  <rect x="412" y="32" width="52" height="52" fill="#eef1f5"/>
+  <rect x="464" y="32" width="52" height="52" fill="#f6dcc8"/>
+  <rect x="516" y="32" width="52" height="52" fill="#3d4450"/>
+  <rect x="568" y="32" width="52" height="52" fill="#f6dcc8"/>
+  <line x1="152" y1="32" x2="152" y2="84" stroke="#fff" stroke-width="2"/>
+  <line x1="204" y1="32" x2="204" y2="84" stroke="#fff" stroke-width="2"/>
+  <line x1="256" y1="32" x2="256" y2="84" stroke="#fff" stroke-width="2"/>
+  <line x1="308" y1="32" x2="308" y2="84" stroke="#fff" stroke-width="2"/>
+  <line x1="360" y1="32" x2="360" y2="84" stroke="#fff" stroke-width="2"/>
+  <line x1="412" y1="32" x2="412" y2="84" stroke="#fff" stroke-width="2"/>
+  <line x1="464" y1="32" x2="464" y2="84" stroke="#fff" stroke-width="2"/>
+  <line x1="516" y1="32" x2="516" y2="84" stroke="#fff" stroke-width="2"/>
+  <line x1="568" y1="32" x2="568" y2="84" stroke="#fff" stroke-width="2"/>
+</g>
+<rect x="100" y="32" width="520" height="52" rx="6" fill="none" stroke="#9aa3b2" stroke-width="1.2"/>
+
+<text x="178" y="63" text-anchor="middle" class="kv" fill="#5b4a8a">kv</text>
+<text x="230" y="63" text-anchor="middle" class="kv" fill="#5b4a8a">kv</text>
+<text x="334" y="63" text-anchor="middle" class="kv" fill="#1d6b4f">kv</text>
+<text x="490" y="63" text-anchor="middle" class="kv" fill="#9a5a2a">kv</text>
+<text x="594" y="63" text-anchor="middle" class="kv" fill="#9a5a2a">kv</text>
+
+<!-- 哨兵：空 slot 与已删除 slot -->
+<line x1="282" y1="90" x2="282" y2="112" stroke="#c0392b" stroke-width="1.2"/>
+<circle cx="282" cy="90" r="2.5" fill="#c0392b"/>
+<text x="282" y="130" text-anchor="middle" class="label">空 slot</text>
+<text x="282" y="148" text-anchor="middle" class="sub">key = empty_key</text>
+
+<line x1="542" y1="90" x2="542" y2="112" stroke="#c0392b" stroke-width="1.2"/>
+<circle cx="542" cy="90" r="2.5" fill="#c0392b"/>
+<text x="542" y="130" text-anchor="middle" class="label">已删除 slot</text>
+<text x="542" y="148" text-anchor="middle" class="sub">key = deleted_key</text>
+
+<text x="100" y="182" class="note">同一种颜色的 kv 哈希到同一个位置</text>
+</svg>

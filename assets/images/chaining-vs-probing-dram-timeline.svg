@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 404" width="720" height="404">
+<style>
+text { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; }
+.lane { font-size: 15px; fill: #2b313b; }
+.bar { font-size: 13px; fill: #2b313b; }
+.cell { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; fill: #2b313b; }
+.code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; fill: #5b6472; }
+.note { font-size: 12px; fill: #5b6472; }
+.dep { font-size: 13px; fill: #c0392b; }
+.par { font-size: 13px; fill: #1d6b4f; }
+.axis { font-size: 12px; fill: #5b6472; }
+</style>
+<defs>
+<marker id="arrow-dep" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+<marker id="arrow-axis" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7f8b9c"/></marker>
+</defs>
+<rect width="720" height="404" fill="#fff"/>
+
+<!-- 时间网格：每格约一次 DRAM 访问（只画在时间轴的行上，不穿过地址条） -->
+<line x1="190" y1="18" x2="190" y2="150" stroke="#e3e6eb" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="320" y1="18" x2="320" y2="150" stroke="#e3e6eb" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="450" y1="18" x2="450" y2="150" stroke="#e3e6eb" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="580" y1="18" x2="580" y2="150" stroke="#e3e6eb" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="190" y1="256" x2="190" y2="340" stroke="#e3e6eb" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="320" y1="256" x2="320" y2="340" stroke="#e3e6eb" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="450" y1="256" x2="450" y2="340" stroke="#e3e6eb" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="580" y1="256" x2="580" y2="340" stroke="#e3e6eb" stroke-width="1" stroke-dasharray="3 3"/>
+
+<!-- 拉链法：每一跳的地址来自上一次读到的 next，串行；节点分散，每个节点一次 DRAM -->
+<text x="32" y="62" class="lane">拉链法</text>
+<text x="32" y="84" class="code">p = p-&gt;next;</text>
+<text x="32" y="106" class="note">3 次 DRAM，≈ 300 ns</text>
+
+<rect x="190" y="24" width="130" height="28" rx="3" fill="#d5dae2" stroke="#7f8b9c" stroke-width="1.2"/>
+<text x="255" y="43" text-anchor="middle" class="bar">bucket[b]</text>
+<rect x="320" y="68" width="130" height="28" rx="3" fill="#d5dae2" stroke="#7f8b9c" stroke-width="1.2"/>
+<text x="385" y="87" text-anchor="middle" class="bar">节点 1</text>
+<rect x="450" y="112" width="130" height="28" rx="3" fill="#d6e8df" stroke="#8fb5a3" stroke-width="1.2"/>
+<text x="515" y="131" text-anchor="middle" class="bar">节点 2（命中）</text>
+
+<path d="M320,38 C336,38 336,50 336,67" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arrow-dep)"/>
+<path d="M450,82 C466,82 466,94 466,111" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#arrow-dep)"/>
+<text x="346" y="43" class="dep">等上一次读回来，才知道下一个地址</text>
+
+<line x1="32" y1="162" x2="688" y2="162" stroke="#e3e6eb" stroke-width="1"/>
+
+<!-- 探测法 -->
+<text x="32" y="240" class="lane">探测法</text>
+<text x="32" y="262" class="code">i = probe(hash, k);</text>
+<text x="32" y="284" class="note">2 次 DRAM，≈ 100 ns</text>
+
+<!-- 地址条：一段连续内存，每条 cache line 4 个 slot -->
+<text x="255" y="189" text-anchor="middle" class="note">cache line 0</text>
+<text x="385" y="189" text-anchor="middle" class="note">cache line 1</text>
+<path d="M191,200 V195 H319 V200" fill="none" stroke="#9aa3b2" stroke-width="1"/>
+<path d="M321,200 V195 H449 V200" fill="none" stroke="#9aa3b2" stroke-width="1"/>
+
+<rect x="190" y="204" width="32.5" height="28" fill="#f4f5f7"/>
+<rect x="222.5" y="204" width="32.5" height="28" fill="#f4f5f7"/>
+<rect x="255" y="204" width="32.5" height="28" fill="#d5dae2"/>
+<rect x="287.5" y="204" width="32.5" height="28" fill="#d5dae2"/>
+<rect x="320" y="204" width="32.5" height="28" fill="#d6e8df"/>
+<rect x="352.5" y="204" width="32.5" height="28" fill="#f4f5f7"/>
+<rect x="385" y="204" width="32.5" height="28" fill="#f4f5f7"/>
+<rect x="417.5" y="204" width="32.5" height="28" fill="#f4f5f7"/>
+<line x1="222.5" y1="204" x2="222.5" y2="232" stroke="#9aa3b2" stroke-width="1"/>
+<line x1="255" y1="204" x2="255" y2="232" stroke="#9aa3b2" stroke-width="1"/>
+<line x1="287.5" y1="204" x2="287.5" y2="232" stroke="#9aa3b2" stroke-width="1"/>
+<line x1="352.5" y1="204" x2="352.5" y2="232" stroke="#9aa3b2" stroke-width="1"/>
+<line x1="385" y1="204" x2="385" y2="232" stroke="#9aa3b2" stroke-width="1"/>
+<line x1="417.5" y1="204" x2="417.5" y2="232" stroke="#9aa3b2" stroke-width="1"/>
+<rect x="190" y="204" width="260" height="28" fill="none" stroke="#7f8b9c" stroke-width="1.2"/>
+<line x1="320" y1="204" x2="320" y2="232" stroke="#7f8b9c" stroke-width="2"/>
+<text x="271.25" y="222" text-anchor="middle" class="cell">p0</text>
+<text x="303.75" y="222" text-anchor="middle" class="cell">p1</text>
+<text x="336.25" y="222" text-anchor="middle" class="cell">p2</text>
+
+<line x1="190" y1="242" x2="462" y2="242" stroke="#9aa3b2" stroke-width="1" marker-end="url(#arrow-axis)"/>
+<text x="468" y="246" class="note">地址</text>
+<text x="468" y="222" class="par">p0、p1 在同一条 line，读一次就够</text>
+
+<!-- 时间：两条 line 的读取几乎同时发出 -->
+<rect x="190" y="264" width="130" height="28" rx="3" fill="#d5dae2" stroke="#7f8b9c" stroke-width="1.2"/>
+<text x="255" y="283" text-anchor="middle" class="bar">cache line 0</text>
+<rect x="198" y="300" width="130" height="28" rx="3" fill="#d6e8df" stroke="#8fb5a3" stroke-width="1.2"/>
+<text x="263" y="319" text-anchor="middle" class="bar">cache line 1</text>
+<text x="346" y="319" class="par">p2 的地址直接算出，按分支预测提前发出</text>
+
+<!-- 时间轴 -->
+<line x1="190" y1="346" x2="648" y2="346" stroke="#7f8b9c" stroke-width="1.2" marker-end="url(#arrow-axis)"/>
+<line x1="190" y1="342" x2="190" y2="350" stroke="#7f8b9c" stroke-width="1.2"/>
+<line x1="320" y1="342" x2="320" y2="350" stroke="#7f8b9c" stroke-width="1.2"/>
+<line x1="450" y1="342" x2="450" y2="350" stroke="#7f8b9c" stroke-width="1.2"/>
+<line x1="580" y1="342" x2="580" y2="350" stroke="#7f8b9c" stroke-width="1.2"/>
+<text x="190" y="365" text-anchor="middle" class="axis">0</text>
+<text x="320" y="365" text-anchor="middle" class="axis">100 ns</text>
+<text x="450" y="365" text-anchor="middle" class="axis">200 ns</text>
+<text x="580" y="365" text-anchor="middle" class="axis">300 ns</text>
+<text x="656" y="350" class="axis">时间</text>
+
+<text x="32" y="392" class="note">时间轴上每个方块是一次 DRAM 读取（一条 cache line）</text>
+</svg>
